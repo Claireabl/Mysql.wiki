@@ -31,8 +31,18 @@ alter table 语句，用于在已有的表中添加、修改或删除列，更�
 SELECT语句
 1. 查询指定要显示的字段；如果是要查看所有的列，则用*表示；
 SELECT 列名 FROM 表名
-1. WHERE 限制条件—— 指定查询条件，起到过滤的作用，例如：大于，小于等
-1. GROUP BY 列名——按指定列名进行分组统计
+1. WHERE 限制条件—— 指定查询条件，起到过滤的作用，例如：大于，小于等 `select name from demo where age>19` #查看表中年龄大于19岁的人的姓名
+1. GROUP BY 列名——按指定列名进行分组统计，记住它一定是跟着集合函数一起使用，以下是几种集合函数：
+* max() 统计最大值 `select max(age) from demo`#表里年龄最大的学生年龄是多少？
+* min() 统计最小值 `select min(age) from demo`
+* count() 计数，如果需要去计算列进行去重，则count(distinct) #比如计算今天有多少会员购买，要把其中买了多次的会员订单进行去重
+`select count(age) from demo`
+* avg() 计算平均数 `select avg(age) from demo`
+* sum() 汇总 `select sum(age) from demo`
+`select name, sum(age) as sum_age from demo` # 把相同姓名的年龄汇总，然后后面增加一列sum_age显示结果
 1. HAVING 列名——对分组统计后的结果进行限制
-1. ORDER BY 列名——对查询结果进行排序（ASC升序，DESC降序），默认是升序
-1. LIMIT N——给出N条数据
+1. ORDER BY 列名——对查询结果进行排序（ASC升序，DESC降序），默认是升序 `select * from demo order by age desc` #根据年龄降序排序
+1. LIMIT N——给出N条数据 `select * from demo limit 5`  #限制只看表的前面5行
+1. DISTINCT——去除重复 `select distinct name from demo where age>19` #他就会把重复的姓名给删了
+
+
