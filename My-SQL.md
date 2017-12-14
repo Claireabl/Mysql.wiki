@@ -9,7 +9,7 @@ create database 数据库名称 `create database demo;`
 1. 删除表格：drop table 表名 `drop table demo;`
 1. 查看表结构：desc 表名 #会显示表里的字段名、数据类型、约束条件等 `desc demo`
 
-alter table 语句，用于在已有的表中添加、修改或删除列，更新表名、字段类型等
+alter table 语句，用于在已有的表中添加、修改或删除列，更新表名、字段类型等，修改表结构。
 1. 增加一列：ALTER TABLE 表名 ADD 列名 新列数据类型
 `alter table demo add birthday date`
 1. 删除**一列数据**：ALTER TABLE 表名 DROP 列名
@@ -91,7 +91,7 @@ limit限制结果条数
 `from goods`
 `group by cat_id` 这句的意思是根据cat_id分组，显示cat_id这一列，计算价格乘以数量，把计算结果单独成列显示，名称是sales
 
-1. HAVING 列名——对分组统计后的结果进行限制。在 SQL 中增加 HAVING 子句原因是，WHERE 关键字无法与合计函数一起使用。
+1. HAVING 列名——指出分组查询后的条件。在 SQL 中增加 HAVING 子句原因是，WHERE 关键字无法与合计函数一起使用。
 WHERE语句在GROUPBY语句之前；SQL会在分组之前计算WHERE语句。 
 HAVING语句在GROUPBY语句之后；SQL会在分组之后计算HAVING语句。
 显示每个地区的总人口数和总面积．仅显示那些人口数量超过1000000的地区
