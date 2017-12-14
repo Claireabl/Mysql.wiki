@@ -29,31 +29,68 @@ alter table 语句，用于在已有的表中添加、修改或删除列，更�
 #注意字符要加单引号；插入的数据要符合数据类型
 1. 从外部导入数据：loda data   into demo
 
-SELECT语句
+SELECT语句 5种字句介绍
 where 条件查询
 group by 分组
 having 筛选
 order by排序
 limit限制结果条数
-1. 查询指定要显示的字段；如果是要查看所有的列，则用*表示；
-SELECT 列名 FROM 表名  条件表达式后面不用加括号
-1. WHERE 限制条件—— 指定查询条件，起到过滤的作用，例如：大于，小于等 `select name from demo where age>19` #查看表中年龄大于19岁的人的姓名
-1. GROUP BY 列名——按指定列名进行分组统计，记住它一定是跟着集合函数一起使用，以下是几种集合函数：
+
+1. 查询指定要显示的字段；如果是要查看所有的列，则用*表示 
+`select * from 表名` （注意：不是select * from table 表名）
+`SELECT 列名 FROM 表名  `
+1. WHERE 限制条件—— 指定查询条件，起到过滤的作用，若条件为真，则该行取出。要把where放到每个表达式上，看看成不成立。例如：大于，小于等 `select name from demo where age>19` #查看表中年龄大于19岁的人的姓名。运用场合：比如按价格查商品，按学号查学生等
+* where常用运算符除了 = < <= > >= 之外，<> 不等于，还有 in在某集合内 between在某范围内
+* `SELECT column_name(s)`
+`FROM table_name`
+`WHERE column_name IN (value1,value2,...)` 比如取member_id是3或者4的值s`elect id, member_id,create_time `
+`from hy_order_20170410 `
+`where member_id in (3,4);`
+* BETWEEN 操作符在 WHERE 子句中使用，作用是选取介于两个值之间的数据范围。
+`select id,order_money,member_id,create_time,status`
+`from hy_order_20170410`
+`where order_money between 100 and 1000;`(注意下，in和between的不同用法）
+* NOT非 AND和 OR或
+`select id,order_money,member_id,create_time,status`
+`from hy_order_20170410`
+`where order_money <> 100 and order_money <>1000;`或者` where order_money not in (100,1000);`
+* 查询member_id取3和取4的值，`where member_id = 3 or member_id = 4;` （注意不是AND，因为不能既是3又是4）
+* like 模糊查询(“像”） 比如名字以不以“诺基亚”开头的商品。`where goods_name not like'诺基亚%'`
+* % 可以通配任何字符     _ 可以通配单个字符
+
+1. GROUP BY 列名——记住它一定是跟着集合函数一起使用。根据一个或多个列对结果集进行分组统计
 -- Group By语句从英文的字面意义上理解就是“根据(by)一定的规则进行分组(Group)”。
 --它的作用是通过一定的规则将一个数据集划分成若干个小的区域，然后针对若干个小区域进行数据处理。
 --注意:group by 是先排序后分组；
---举例子说明：如果要用到group by 一般用到的就是“每这个字” 例如说明现在有一个这样的表：每个部门有多少人 就要用到分组的技术
-显示每个地区的总人口数和总面积：
-`SELECT region, SUM(population), SUM(area)`
-`FROM bbc`
-`GROUP BY region`
+--举例子说明：如果要用到group by 一般用到的就是“每这个字” 每个部门有多少人，每个栏目有多少个帖子数
+
+* Group by 一定要和以下函数一起用，否则意义不是很大
 * max() 统计最大值 `select max(age) from demo`#表里年龄最大的学生年龄是多少？
+`select id,max(order_money),member_id,create_time,status`
+`from hy_order_20170410;`这句话的意思是从表里找出单行order_money最大的那一行信息。
+`select id,max(order_money),member_id,create_time,status`
+`from hy_order_20170410`
+`group by id;`这句话指的是根据id来分组，每一组里最贵的那一行显示出来。
+
 * min() 统计最小值 `select min(age) from demo`
 * count() 计数，如果需要去计算列进行去重，则count(distinct) #比如计算今天有多少会员购买，要把其中买了多次的会员订单进行去重
-`select count(age) from demo`
+`select count(*)`
+`from hy_order_20170410;`这句话的意思是这张表共有几行
+`select id,count(*)`
+`from hy_order_20170410`
+`group by id;`这句话的意思是每个id共有几行信息，显示id名称和每个id的行数
 * avg() 计算平均数 `select avg(age) from demo`
 * sum() 汇总 `select sum(age) from demo`
+
+`SELECT region, SUM(population), SUM(area)`
+`FROM bbc`
+`GROUP BY region`显示每个地区的总人口数和总面积：
 `select name, sum(age) as sum_age from demo` # 把相同姓名的年龄汇总，然后后面增加一列sum_age显示结果
+
+需要把列名当成变量来看，是可以运算的，比如`select cat_id,sum(shop_price * goods_number as sales`
+`from goods`
+`group by cat_id` 这句的意思是根据cat_id分组，显示cat_id这一列，计算价格乘以数量，把计算结果单独成列显示，名称是sales
+
 1. HAVING 列名——对分组统计后的结果进行限制。
 WHERE语句在GROUPBY语句之前；SQL会在分组之前计算WHERE语句。 
 HAVING语句在GROUPBY语句之后；SQL会在分组之后计算HAVING语句。
