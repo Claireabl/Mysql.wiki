@@ -1,7 +1,7 @@
 1. 创建demo的数据库：
 create database 数据库名称 `create database demo;`
-1. 进入数据库：`use demo;` #有很多数据库，所以要选择进入这个数据库
-1. 显示目前所有的数据库：`show databases;`
+1. 进入数据库：`use demo;` #有很多数据库，所以要选择进入这个数据库。（注意：不是use database demo;）
+1. 显示目前所有的数据库：`show databases;`（注意：是复数的databases）
 1. 删除数据库demo：`drop database demo;`
 1. 创建表：create table 表名（列名 类型……）`create table demo(id int, name varchar(100), age int, sex int`
 #记住添加表格时，至少要加一列数据
@@ -30,6 +30,11 @@ alter table 语句，用于在已有的表中添加、修改或删除列，更�
 1. 从外部导入数据：loda data   into demo
 
 SELECT语句
+where 条件查询
+group by 分组
+having 筛选
+order by排序
+limit限制结果条数
 1. 查询指定要显示的字段；如果是要查看所有的列，则用*表示；
 SELECT 列名 FROM 表名  条件表达式后面不用加括号
 1. WHERE 限制条件—— 指定查询条件，起到过滤的作用，例如：大于，小于等 `select name from demo where age>19` #查看表中年龄大于19岁的人的姓名
@@ -61,4 +66,5 @@ HAVING语句在GROUPBY语句之后；SQL会在分组之后计算HAVING语句。
 1. LIMIT N——给出N条数据 `select * from demo limit 5`  #限制只看表的前面5行
 1. DISTINCT——去除重复 `select distinct name from demo where age>19` #他就会把重复的姓名给删了
 
+13.给出下列结论： （1）在回归分析中，可用指数系数R方的值判断模型的拟合效果，R方越大，模型的拟合效果越好； （2）在回归分析中，可用残差平方和判断模型的拟合效果，残差平方和越大，模型的拟合效果越好；（3）在回归分析中，可用相关系数r的值判断模型的拟合效果，r越小，模型的拟合效果越好； （4）在回归分析中，可用残差图判断模型的拟合效果，残差点比较均匀地落在水平的带状区域中，说明这样的模型比较合适．带状区域的宽度越窄，说明模型的拟合精度越高．以上结论中，正确的有（B）个．A.1 B.2 C.3 D.4
 
