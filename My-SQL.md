@@ -91,7 +91,7 @@ limit限制结果条数
 `from goods`
 `group by cat_id` 这句的意思是根据cat_id分组，显示cat_id这一列，计算价格乘以数量，把计算结果单独成列显示，名称是sales
 
-1. HAVING 列名——对分组统计后的结果进行限制。
+1. HAVING 列名——对分组统计后的结果进行限制。在 SQL 中增加 HAVING 子句原因是，WHERE 关键字无法与合计函数一起使用。
 WHERE语句在GROUPBY语句之前；SQL会在分组之前计算WHERE语句。 
 HAVING语句在GROUPBY语句之后；SQL会在分组之后计算HAVING语句。
 显示每个地区的总人口数和总面积．仅显示那些人口数量超过1000000的地区
